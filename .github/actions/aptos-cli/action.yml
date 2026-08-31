@@ -1,0 +1,29 @@
+name: Install the Aptos CLI
+description: Download a pinned Aptos CLI release and verify it runs.
+
+inputs:
+  version:
+    description: Release version, matching the badge in README.md.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        dest="$RUNNER_TEMP/aptos"
+        mkdir -p "$dest"
+        url="https://github.com/aptos-labs/aptos-core/releases/download/aptos-cli-v${{ inputs.version }}/aptos-cli-${{ inputs.version }}-Linux-x86_64.zip"
+        echo "fetching $url"
+        curl -fsSL -o "$dest/cli.zip" "$url"
+        unzip -q -o "$dest/cli.zip" -d "$dest"
+        chmod +x "$dest/aptos"
+        # Fail here rather than inside a harness, where a missing CLI would look
+        # like a failing case.
+        actual="$("$dest/aptos" --version | awk '{print $2}')"
+        if [ "$actual" != "${{ inputs.version }}" ]; then
+          echo "::error::expected Aptos CLI ${{ inputs.version }}, got $actual"
+          exit 1
+        fi
+        echo "Aptos CLI $actual ready at $dest/aptos"
