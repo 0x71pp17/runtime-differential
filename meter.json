@@ -1,0 +1,27 @@
+{
+  "_comment": [
+    "A workload declares an operation and the sizes to run it at. It records no expected cost and",
+    "no expected shape. The tool reports the gas each runtime charged at each size, and the change",
+    "between adjacent sizes, and stops there.",
+    "",
+    "Totals are not comparable across runtimes: EVM gas and Aptos gas units are denominated in",
+    "unrelated things. What can be read side by side is how each runtime's own charge moves as the",
+    "input grows."
+  ],
+  "workloads": [
+    {
+      "id": "buffer-bytes",
+      "operation": "build a buffer of n bytes",
+      "sizes": [1024, 4096, 16384, 65536, 131072],
+      "evm": { "test_prefix": "test_buffer_" },
+      "move": { "module": "m", "function": "buffer" }
+    },
+    {
+      "id": "loop-iterations",
+      "operation": "accumulate over n iterations",
+      "sizes": [16, 64, 256, 1024],
+      "evm": { "test_prefix": "test_loop_" },
+      "move": { "module": "m", "function": "loop_sum" }
+    }
+  ]
+}

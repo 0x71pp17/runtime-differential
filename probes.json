@@ -1,0 +1,243 @@
+{
+  "_comment": [
+    "A probe declares what to run, never what should happen. Outcomes are observed at run time",
+    "and reported as found, so a change in either runtime shows up as a changed reading rather",
+    "than as a failure against a belief recorded here.",
+    "",
+    "Each probe names an assertion-free test on each runtime. The test performs the operation and",
+    "nothing else: if execution completes, the observation is 'completed'; if it halts, the",
+    "observation is 'halted'. Nothing in this file predicts which."
+  ],
+  "probes": [
+    {
+      "id": "add-overflow",
+      "operation": "unsigned addition that exceeds the width of the type",
+      "evm": {
+        "test": "test_add_overflow"
+      },
+      "move": {
+        "test": "add_overflow"
+      }
+    },
+    {
+      "id": "subtraction-below-zero",
+      "operation": "unsigned subtraction that goes below zero",
+      "evm": {
+        "test": "test_subtraction_below_zero"
+      },
+      "move": {
+        "test": "subtraction_below_zero"
+      }
+    },
+    {
+      "id": "division-by-zero",
+      "operation": "division by zero",
+      "evm": {
+        "test": "test_division_by_zero"
+      },
+      "move": {
+        "test": "division_by_zero"
+      }
+    },
+    {
+      "id": "shift-discards-high-bits",
+      "operation": "left shift moving a set bit past the left edge of the type",
+      "evm": {
+        "test": "test_shift_discards_high_bits"
+      },
+      "move": {
+        "test": "shift_discards_high_bits"
+      }
+    },
+    {
+      "id": "shift-amount-exceeds-width",
+      "operation": "left shift by an amount at least the width of the type",
+      "evm": {
+        "test": "test_shift_amount_exceeds_width"
+      },
+      "move": {
+        "test": "shift_amount_exceeds_width"
+      }
+    },
+    {
+      "id": "read-absent",
+      "operation": "read a location that was never written (mapping entry on the EVM, resource at an address on MoveVM)",
+      "evm": {
+        "test": "test_read_absent"
+      },
+      "move": {
+        "test": "read_absent"
+      }
+    },
+    {
+      "id": "read-after-delete",
+      "operation": "read a location after deleting what was written there",
+      "evm": {
+        "test": "test_read_after_delete"
+      },
+      "move": {
+        "test": "read_after_delete"
+      }
+    },
+    {
+      "id": "write-when-present",
+      "operation": "write to a location that already holds a value",
+      "evm": {
+        "test": "test_write_when_present"
+      },
+      "move": {
+        "test": "write_when_present"
+      }
+    },
+    {
+      "id": "narrowing-cast-out-of-range",
+      "operation": "convert a value to a narrower type that cannot hold it",
+      "evm": {
+        "test": "test_narrowing_cast"
+      },
+      "move": {
+        "test": "narrowing_cast"
+      }
+    },
+    {
+      "id": "narrowing-cast-in-range",
+      "operation": "convert a value to a narrower type that can hold it",
+      "evm": {
+        "test": "test_narrowing_cast_in_range"
+      },
+      "move": {
+        "test": "narrowing_cast_in_range"
+      }
+    },
+    {
+      "id": "widening-cast",
+      "operation": "convert a value to a wider type",
+      "evm": {
+        "test": "test_widening_cast"
+      },
+      "move": {
+        "test": "widening_cast"
+      }
+    },
+    {
+      "id": "index-past-end",
+      "operation": "read an index past the end of a collection",
+      "evm": {
+        "test": "test_index_past_end"
+      },
+      "move": {
+        "test": "index_past_end"
+      }
+    },
+    {
+      "id": "index-in-range",
+      "operation": "read an index within a collection",
+      "evm": {
+        "test": "test_index_in_range"
+      },
+      "move": {
+        "test": "index_in_range"
+      }
+    },
+    {
+      "id": "index-empty",
+      "operation": "read index zero of an empty collection",
+      "evm": {
+        "test": "test_index_empty"
+      },
+      "move": {
+        "test": "index_empty"
+      }
+    },
+    {
+      "id": "length-of-empty",
+      "operation": "read the length of an empty collection",
+      "evm": {
+        "test": "test_length_of_empty"
+      },
+      "move": {
+        "test": "length_of_empty"
+      }
+    },
+    {
+      "id": "modulo-by-zero",
+      "operation": "take a remainder with a zero divisor",
+      "evm": {
+        "test": "test_modulo_by_zero"
+      },
+      "move": {
+        "test": "modulo_by_zero"
+      }
+    },
+    {
+      "id": "modulo-in-range",
+      "operation": "take a remainder with a non-zero divisor",
+      "evm": {
+        "test": "test_modulo_in_range"
+      },
+      "move": {
+        "test": "modulo_in_range"
+      }
+    },
+    {
+      "id": "division-truncates",
+      "operation": "divide where the result has a remainder",
+      "evm": {
+        "test": "test_division_truncates"
+      },
+      "move": {
+        "test": "division_truncates"
+      }
+    },
+    {
+      "id": "division-rounds-to-zero",
+      "operation": "divide where the result is smaller than one",
+      "evm": {
+        "test": "test_division_rounds_to_zero"
+      },
+      "move": {
+        "test": "division_rounds_to_zero"
+      }
+    },
+    {
+      "id": "multiply-then-divide-overflow",
+      "operation": "multiply past the width of the type, then divide back",
+      "evm": {
+        "test": "test_multiply_then_divide_overflow"
+      },
+      "move": {
+        "test": "multiply_then_divide_overflow"
+      }
+    },
+    {
+      "id": "write-through-alias",
+      "operation": "write through a second handle on a value, then read the original",
+      "evm": {
+        "test": "test_write_through_alias_then_read"
+      },
+      "move": {
+        "test": "write_through_alias_then_read"
+      }
+    },
+    {
+      "id": "copy-then-write-original",
+      "operation": "take a copy, then write the original, then read the copy",
+      "evm": {
+        "test": "test_copy_then_write_original"
+      },
+      "move": {
+        "test": "copy_then_write_original"
+      }
+    },
+    {
+      "id": "reference-into-collection-then-grow",
+      "operation": "hold a handle into a collection, then grow the collection",
+      "evm": {
+        "test": "test_reference_into_collection_then_grow"
+      },
+      "move": {
+        "test": "reference_into_collection_then_grow"
+      }
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "entries": {
+    "add-overflow": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "halted",
+        "move": "halted"
+      }
+    ],
+    "copy-then-write-original": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "1",
+        "move": "completed",
+        "move_value": "1"
+      }
+    ],
+    "division-by-zero": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "halted",
+        "move": "halted"
+      }
+    ],
+    "division-rounds-to-zero": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "0",
+        "move": "completed",
+        "move_value": "0"
+      }
+    ],
+    "division-truncates": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "3",
+        "move": "completed",
+        "move_value": "3"
+      }
+    ],
+    "index-empty": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "halted",
+        "move": "halted"
+      }
+    ],
+    "index-in-range": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "7",
+        "move": "completed",
+        "move_value": "7"
+      }
+    ],
+    "index-past-end": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "halted",
+        "move": "halted"
+      }
+    ],
+    "length-of-empty": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "0",
+        "move": "completed",
+        "move_value": "0"
+      }
+    ],
+    "modulo-by-zero": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "halted",
+        "move": "halted"
+      }
+    ],
+    "modulo-in-range": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "1",
+        "move": "completed",
+        "move_value": "1"
+      }
+    ],
+    "multiply-then-divide-overflow": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "halted",
+        "move": "halted"
+      }
+    ],
+    "narrowing-cast-in-range": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "200",
+        "move": "completed",
+        "move_value": "200"
+      }
+    ],
+    "narrowing-cast-out-of-range": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "44",
+        "move": "halted"
+      }
+    ],
+    "read-absent": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "0",
+        "move": "halted"
+      }
+    ],
+    "read-after-delete": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "0",
+        "move": "halted"
+      }
+    ],
+    "reference-into-collection-then-grow": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "2",
+        "move": "completed",
+        "move_value": "2"
+      }
+    ],
+    "shift-amount-exceeds-width": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "0",
+        "move": "halted"
+      }
+    ],
+    "shift-discards-high-bits": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "0",
+        "move": "completed",
+        "move_value": "0"
+      }
+    ],
+    "subtraction-below-zero": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "halted",
+        "move": "halted"
+      }
+    ],
+    "widening-cast": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "200",
+        "move": "completed",
+        "move_value": "200"
+      }
+    ],
+    "write-through-alias": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "2",
+        "move": "completed",
+        "move_value": "2"
+      }
+    ],
+    "write-when-present": [
+      {
+        "taken_at": "2026-08-31T02:10:31Z",
+        "evm_version": "forge Version: 1.8.1",
+        "move_version": "aptos 9.5.1",
+        "evm": "completed",
+        "evm_value": "2",
+        "move": "halted"
+      }
+    ]
+  }
+}

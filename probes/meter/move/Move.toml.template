@@ -1,0 +1,13 @@
+# The publishing address is filled in at run time from the throwaway account the
+# harness creates, so nothing here is tied to a particular key or network.
+[package]
+name = "meter"
+version = "0.1.0"
+
+[addresses]
+meter = "__ADDRESS__"
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-core.git"
+rev = "0dfe6f57be955b77180fc799bbfdb8758ab8dfee"
+subdir = "aptos-move/framework/aptos-framework"

@@ -1,0 +1,11 @@
+[package]
+name = "probes"
+version = "0.1.0"
+
+[addresses]
+probes = "0xCAFE"
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-core.git"
+rev = "0dfe6f57be955b77180fc799bbfdb8758ab8dfee"
+subdir = "aptos-move/framework/aptos-framework"
