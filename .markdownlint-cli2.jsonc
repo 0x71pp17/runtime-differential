@@ -1,0 +1,17 @@
+{
+  // Line length is enforced for prose only. Tables and code blocks are exempt
+  // because wrapping them changes meaning or breaks rendering.
+  //
+  //  is excluded: its <placeholder> markers read as
+  // inline HTML, which is the point of a template.
+  "config": {
+    "MD013": {
+      "line_length": 120,
+      "tables": false,
+      "code_blocks": false
+    },
+    "MD036": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**", ""]
+}
