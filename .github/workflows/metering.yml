@@ -1,0 +1,50 @@
+name: Metering
+
+# Separate from CI because a metering run starts a local network, publishes to
+# it, and submits a transaction per input size. Minutes, not seconds, and not
+# something to put in front of a pull request.
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APTOS_CLI_VERSION: '9.5.1'
+
+jobs:
+  meter:
+    name: Meter
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.24'
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: ./.github/actions/aptos-cli
+        with:
+          version: ${{ env.APTOS_CLI_VERSION }}
+
+      # Charges are compared against the record and any change is printed. Gas
+      # schedules move between releases, which is the change worth catching.
+      # Measured once. A second run for a second output format would double a
+      # job that already spends most of its time starting a network.
+      - name: Measure
+        run: |
+          go run ./cmd/meter \
+            -aptos "$RUNNER_TEMP/aptos/aptos" \
+            -no-record -json | tee measurements.json
+
+      # Kept so a run that is interesting can be inspected without rerunning it.
+      - name: Upload the measurements
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: measurements
+          path: measurements.json
+          if-no-files-found: ignore
