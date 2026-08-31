@@ -1,0 +1,104 @@
+name: CI
+
+# Split by cost. The Go checks are seconds. Reading the outcome probes needs
+# both toolchains and a framework clone, so it is minutes. Metering needs a
+# local network on top of that and lives in its own scheduled workflow.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APTOS_CLI_VERSION: '9.5.1'
+
+jobs:
+  go:
+    name: Go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.24'
+
+      - name: Build
+        run: go build ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Format
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "$unformatted"
+            echo "::error::gofmt would change these files"
+            exit 1
+          fi
+
+      # The parsers are the risky part: everything this tool reports comes from
+      # reading another program's output, and a parser that quietly matches
+      # nothing looks exactly like a runtime that had nothing to say.
+      - name: Test
+        run: go test ./...
+
+  outcomes:
+    name: Outcomes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.24'
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: ./.github/actions/aptos-cli
+        with:
+          version: ${{ env.APTOS_CLI_VERSION }}
+
+      # Runs the probes and compares against the recorded readings. A difference
+      # between runtimes exits 0: that is the finding, not a fault. A probe that
+      # cannot be read exits non-zero, because then the table is incomplete.
+      #
+      # -no-record keeps CI from writing a record it cannot commit; a changed
+      # reading is reported in the log and belongs in a commit made deliberately.
+      - name: Read the probes
+        run: |
+          go run ./cmd/differ \
+            -aptos "$RUNNER_TEMP/aptos/aptos" \
+            -no-record
+
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: markdownlint
+        uses: DavidAnson/markdownlint-cli2-action@v24
+        with:
+          globs: '**/*.md'
+
+      # A house convention markdownlint has no rule for. The grep runs inside an
+      # `if !` so its exit 1, meaning no match and therefore the good case, does
+      # not trip the -e that GitHub applies to every run step.
+      - name: No em dashes
+        run: |
+          set -uo pipefail
+          em=$(printf '\xe2\x80\x94')
+          out=""; status=0
+          if ! out=$(grep -rnF "$em" --include='*.md' .); then status=$?; fi
+          if [ "$status" -gt 1 ]; then
+            echo "::error::grep failed with status $status"
+            exit 1
+          fi
+          if [ -n "$out" ]; then
+            echo "$out"
+            echo "::error::Em dash found. Use a comma or semicolon instead."
+            exit 1
+          fi
