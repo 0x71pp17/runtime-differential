@@ -1,0 +1,5 @@
+# Build output from the toolchains. Derived, large, and rebuilt on every run.
+build/
+out/
+cache/
+lib/
